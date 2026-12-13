@@ -2594,3 +2594,59 @@ canvas { display: block; }
 
 /* long hero title on the Communication Plan page: fit on small phones without cutting a word */
 .ph-title.cp-title { width: 100%; max-width: 100%; font-size: clamp(1.15rem, 6.2vw, 3.4rem); overflow-wrap: normal; word-break: normal; }
+
+/* =========================================================
+   PROJECT BUDGET WORKSHEET
+   ========================================================= */
+.budget-section { padding-top: 1.5rem; padding-bottom: 4rem; }
+.budget-note { padding: 1rem 1.2rem; margin-bottom: 2rem; border: 1px solid var(--stroke-2); border-radius: 14px; color: #d6e0f2; background: rgba(59,130,246,.08); font-size: .9rem; }
+.budget-note strong { color: var(--cyan); }
+.budget-category { margin: 0 0 2.5rem; }
+.budget-method { margin: -.35rem 0 1rem; color: var(--muted); font-size: .82rem; line-height: 1.6; }
+.budget-heading { display: flex; align-items: center; gap: .9rem; margin-bottom: 1rem; }
+.budget-heading h2 { font-size: clamp(1.25rem, 3vw, 1.75rem); color: #fff; }
+.budget-heading p { margin-top: .3rem; color: var(--muted); font-size: .88rem; }
+.budget-table-wrap { overflow-x: auto; border: 1px solid var(--stroke); border-radius: 16px; background: rgba(255,255,255,.025); -webkit-overflow-scrolling: touch; }
+.budget-table { width: 100%; min-width: 900px; border-collapse: collapse; }
+.hr-budget-table { min-width: 1180px; }
+.hr-budget-table td[data-label="Team member / role"] span { display: block; margin-top: .25rem; color: var(--muted); }
+.hr-budget-table td small { display: block; margin-top: .3rem; color: var(--muted); line-height: 1.45; }
+.hr-budget-table td[data-label="Assigned Gantt tasks"] { min-width: 260px; line-height: 1.55; }
+.hr-budget-table td a { color: var(--cyan); text-decoration: underline; text-underline-offset: 2px; }
+.budget-table th, .budget-table td { padding: .8rem; text-align: left; vertical-align: middle; border-bottom: 1px solid rgba(120,160,255,.12); }
+.budget-table thead th { color: var(--cyan); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; background: rgba(34,211,238,.06); }
+.budget-table td { color: #d6e0f2; font-size: .82rem; }
+.budget-table input { width: 100%; min-width: 75px; padding: .55rem .65rem; color: var(--text); border: 1px solid var(--stroke-2); border-radius: 8px; background: rgba(4,5,10,.65); font: inherit; }
+.budget-table input:focus { outline: 2px solid var(--cyan); outline-offset: 1px; }
+.budget-table input::placeholder { color: #7889a5; }
+.budget-table tfoot th { color: #fff; text-align: right; }
+.budget-table tfoot td, .budget-table tfoot th { border-bottom: 0; }
+.budget-add { margin-top: .75rem; padding: .55rem .9rem; border: 1px solid var(--stroke-2); border-radius: 9px; color: var(--cyan); background: rgba(34,211,238,.06); font-weight: 700; }
+.budget-add:hover { background: rgba(34,211,238,.14); }
+.budget-summary { padding: clamp(1.25rem, 4vw, 2.2rem); border: 1px solid var(--stroke-2); border-radius: var(--radius); background: linear-gradient(145deg, rgba(34,211,238,.09), rgba(139,92,246,.10)); box-shadow: var(--shadow); }
+.budget-summary h2 { margin: .55rem 0 1rem; font-size: clamp(1.3rem, 4vw, 2rem); }
+.budget-summary dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem 1.5rem; }
+.budget-summary dl div { display: flex; justify-content: space-between; gap: 1rem; padding: .65rem 0; border-bottom: 1px solid var(--stroke); }
+.budget-summary dt { color: #c5d2e8; }
+.budget-summary dd { color: #fff; font-weight: 700; }
+.budget-grand-total { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; margin-top: 1rem; font-size: 1.05rem; font-weight: 700; }
+.budget-grand-total strong { color: var(--cyan); font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.4rem, 5vw, 2.2rem); }
+.budget-summary-note { margin-top: .6rem; color: var(--muted); font-size: .8rem; }
+@media (max-width: 720px) {
+  .budget-section { width: min(100% - 1.8rem, var(--maxw)); }
+  .budget-table-wrap { overflow: visible; border: 0; background: none; }
+  .budget-table { min-width: 0; display: block; }
+  .budget-table thead { display: none; }
+  .budget-table tbody, .budget-table tfoot { display: block; }
+  .budget-table tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-bottom: .8rem; padding: .85rem; border: 1px solid var(--stroke); border-left: 3px solid var(--cyan); border-radius: 14px; background: rgba(255,255,255,.035); }
+  .budget-table tbody td { display: flex; flex-direction: column; gap: .35rem; min-width: 0; padding: 0; border: 0; }
+  .budget-table tbody td::before { content: attr(data-label); color: var(--muted); font-size: .62rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .budget-table tbody td:first-child { grid-column: 1 / -1; }
+  .budget-table tbody td input { min-width: 0; }
+  .budget-table tfoot tr { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding: .5rem .2rem 1rem; }
+  .budget-table tfoot th { text-align: left; }
+  .budget-table tfoot th:first-child { flex: 1 1 65%; }
+  .budget-table tfoot th:last-of-type { text-align: right; }
+  .budget-table tfoot td { display: none; }
+  .budget-summary dl { grid-template-columns: 1fr; }
+}
